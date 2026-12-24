@@ -1,0 +1,23 @@
+define                   = -DFLEXIBLE
+
+integrator               = steep
+nsteps                   = 1000
+emtol                    = 10
+emstep                   = 0.1
+
+nstxout                  = 0
+nstvout                  = 0
+nstfout                  = 0
+
+cutoff-scheme            = Verlet
+rlist                    = 1.2
+
+vdwtype                  = cutoff
+vdw-modifier             = force-switch
+rvdw                     = 1.2
+rvdw-switch              = 1.0
+
+coulombtype              = PME
+rcoulomb                 = 1.2
+
+DispCorr = no

@@ -1,0 +1,34 @@
+define                   = -DPOSRES 
+
+; simulation for 2ns = 2 fs/step * 1000000 steps
+integrator               = md
+tinit                    = 0
+dt                       = 0.002
+nsteps                   = 1000000
+
+nstlog                   = 10000
+nstenergy                = 10000
+nstxout-compressed       = 100000
+compressed-x-precision   = 1000
+
+cutoff-scheme            = Verlet
+rlist                    = 1.2
+
+vdwtype                  = cutoff
+vdw-modifier             = force-switch
+rvdw                     = 1.2
+rvdw-switch              = 1.0
+
+coulombtype              = PME
+rcoulomb                 = 1.2
+
+tcoupl                   = v-rescale
+tau_t                    = 1.0
+ref_t                    = 300
+tc_grps                  = System
+
+constraints              = h-bonds
+
+gen-vel                  = yes
+gen-temp                 = 300
+gen-seed                 = 42
